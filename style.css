@@ -609,6 +609,9 @@ body{
 }
 
 /* Side menu (hidden by default) */
+@media (max-width: 768px) {
+
+
 #nav-menu {
     position: fixed;
     top: 0;
@@ -654,6 +657,10 @@ body{
 .overlay.show {
     display: block;
 }
+
+
+}
+
 
 /* Responsive */
 @media (max-width: 768px) {
