@@ -9,32 +9,38 @@
 </head>
 <body>
     <header class="nav-section">
-        <nav class="container">
-            <div class="nav-bar">
-                <div class="logo-section">
-                    <div class="img-logo">
-                        <a href=""><img src="./img/Group 123.png" alt=""></a>
-                    </div>
-                    <div class="icon-logo">
-                        <a href="">Medifit</a>
-                    </div>
+    <nav class="container">
+        <div class="nav-bar">
+            <div class="logo-section">
+                <div class="img-logo">
+                    <a href=""><img src="./img/Group 123.png" alt=""></a>
                 </div>
-                <div>
-                    <ul class="nav-item">
-                        <li><a href="">Home</a></li>
-                        <li><a href="">Shop</a></li>
-                        <li><a href="">Pages</a></li>
-                        <li><a href="">About</a></li>
-                        <li><a href="">Contact</a></li>
-                    </ul>
-                </div>
-                <div class="icon">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                    <i class="fa-solid fa-cart-shopping"></i>
+                <div class="icon-logo">
+                    <a href="">Medifit</a>
                 </div>
             </div>
-        </nav>
-    </header>
+
+            <!-- Nav Menu -->
+            <ul class="nav-item" id="nav-menu">
+                <li><a href="">Home</a></li>
+                <li><a href="">Shop</a></li>
+                <li><a href="">Pages</a></li>
+                <li><a href="">About</a></li>
+                <li><a href="">Contact</a></li>
+            </ul>
+
+            <div class="icon">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <i class="fa-solid fa-cart-shopping"></i>
+            </div>
+             <!-- Hamburger Button (Mobile only) -->
+            <div class="hamburger" id="hamburger">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+</header>
+
     <section class="hero-section">
         <div class="container">
             <div class="hero-items">
@@ -289,5 +295,44 @@
             <p class="admin">Design By <span style="text-decoration: underline;">Riaz Uddin Rifat</span>, Powered By html&css </p>
         </div>
     </footer>
+
+
+
+
+    <script>
+    const hamburger = document.getElementById("hamburger");
+    const navMenu = document.getElementById("nav-menu");
+
+    const overlay = document.createElement("div");
+    overlay.classList.add("overlay");
+    document.body.appendChild(overlay);
+
+    hamburger.addEventListener("click", () => {
+        navMenu.classList.toggle("show");
+        overlay.classList.toggle("show");
+
+        
+        const icon = hamburger.querySelector("i");
+        if(navMenu.classList.contains("show")){
+            icon.classList.remove("fa-bars");
+            icon.classList.add("fa-xmark");
+        } else {
+            icon.classList.remove("fa-xmark");
+            icon.classList.add("fa-bars");
+        }
+    });
+
+    
+    overlay.addEventListener("click", () => {
+        navMenu.classList.remove("show");
+        overlay.classList.remove("show");
+
+        const icon = hamburger.querySelector("i");
+        icon.classList.remove("fa-xmark");
+        icon.classList.add("fa-bars");
+    });
+</script>
+
+
 </body>
 </html>
